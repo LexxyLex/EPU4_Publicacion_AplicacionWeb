@@ -4,34 +4,32 @@
             <h2 class="h3 fw-bold text-dark mb-2"> Login de Usuarios</h2>
             <p class="text-muted">Proporciona los datos para autenticarte con tus credenciales de acceso</p>
 
-            <p class="text-error">
+            <div>
                 <?php
                 foreach ($errors as $error) { ?>
-            <h5 style="color: #F54927;"><?= $error ?></h5>
+            <div class="alert alert-danger py-2"><?= e($error) ?></div>
             <?php
                 } ?>
-            </p>
+            </div>
             <form method="post" action="./login">
                 <div class="row justify-content-center mt-3">
                     <div class="col-md-6">
                         <input type="email" id="email" name="email" class="form-control"
-                            placeholder="Proporciona el correo electrónico" value="<?= $email ?>" required>
+                            placeholder="Proporciona el correo electrónico" value="<?= e($email) ?>" required>
                     </div>
                 </div>
                 <div class="row justify-content-center mt-3">
                     <div class="col-md-6">
                         <input type="password" id="password" name="password" class="form-control"
-                            placeholder="Proporciona la contraseña" value="<?= $password ?>" required>
+                            placeholder="Proporciona la contraseña" required>
                     </div>
                 </div>
                 <div class="row justify-content-center mt-3">
                     <div class="col-md-2">
-                        <input type="submit" class="btn btn-outline-primary" value="Login">
+                        <input type="submit" class="btn btn-ink" value="Login">
                     </div>
                     <div class="col-md-2">
-                        <a href="../">
-                            <input type="button" class="btn btn-outline-secondary" value="Cancelar">
-                        </a>
+                        <a href="../" class="btn btn-outline-secondary">Cancelar</a>
                     </div>
                 </div>
             </form>

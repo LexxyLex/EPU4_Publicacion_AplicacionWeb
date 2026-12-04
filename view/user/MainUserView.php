@@ -6,18 +6,16 @@
             <div class="row justify-content-center mt-3">
                 <div class="col-md-6">
                     <input type="text" id="filter-usuario" class="form-control"
-                        placeholder="🔍 Filtrar por nombre de usuario (ej. Diego)...">
+                        placeholder="🔍 Filtrar por nombre de usuario (ej. Ricardo)...">
                 </div>
                 <div class="col-md-3">
-                    <a href="./new">
-                        <button class="btn btn-outline-primary btn-sm mt-2">Agregar nuevo usuario</button>
-                    </a>
+                    <a href="./new" class="btn btn-ink btn-sm mt-2">Agregar nuevo usuario</a>
                 </div>
                 <div class="col-md-12">
-                    <p class="text-error">
+                    <div>
                         <?php foreach ($errors as $error) { ?>
-                    <h5 style="color: #F54927;"><?= $error ?></h5><?php } ?>
-                    </p>
+                    <div class="alert alert-danger py-2"><?= e($error) ?></div><?php } ?>
+                    </div>
                 </div>
             </div>
         </div>
@@ -25,27 +23,27 @@
         <div class="row g-4" id="usuario-list">
             <?php
             foreach ($listUser as $user) { ?>
-            <div class="col-md-4 usuario-card" data-nombre="<?= $user->getName() ?>">
+            <div class="col-md-4 usuario-card" data-nombre="<?= e($user->getName()) ?>">
                 <div class="card h-100 shadow-sm border-0 hover-lift text-center">
                     <div class="card-body p-4">
-                        <div class="bg-cafe text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center"
+                        <div class="bg-ink text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center"
                             style="width: 60px; height: 60px;">
                             <i class="fa-solid fa-user fs-4"></i>
                         </div>
-                        <h3 class="h5 fw-bold mb-2"><?= $user->getName() ?></h3>
-                        <p class="text-muted small"><?= $user->getEmail() ?></p>
+                        <h3 class="h5 fw-bold mb-2"><?= e($user->getName()) ?></h3>
+                        <p class="text-muted small"><?= e($user->getEmail()) ?></p>
 
                         <div class="d-flex justify-content-center align-items-center gap-2 mt-3">
-                            <button class="btn btn-outline-primary btn-sm btn-info-card"
-                                data-info="Usuario: <?= $user->getName() ?> | Correo: <?= $user->getEmail() ?> | Teléfono: <?= $user->getPhone() ?>">Ver</button>
+                            <button class="btn btn-outline-dark btn-sm btn-info-card"
+                                data-info="Usuario: <?= e($user->getName()) ?> | Correo: <?= e($user->getEmail()) ?> | Teléfono: <?= e($user->getPhone()) ?>">Ver</button>
 
                             <form method="post" action="./edit" class="m-0">
-                                <input type="hidden" name="id" value="<?= $user->getId() ?>" required>
+                                <input type="hidden" name="id" value="<?= e($user->getId()) ?>" required>
                                 <button type="submit" class="btn btn-outline-warning btn-sm">Editar</button>
                             </form>
 
-                            <form method="post" action="./delete" class="m-0">
-                                <input type="hidden" name="id" value="<?= $user->getId() ?>" required>
+                            <form method="post" action="./delete" class="m-0 form-eliminar">
+                                <input type="hidden" name="id" value="<?= e($user->getId()) ?>" required>
                                 <button type="submit" class="btn btn-outline-danger btn-sm">Eliminar</button>
                             </form>
                         </div>
