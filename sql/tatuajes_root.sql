@@ -54,9 +54,9 @@ create table cita(
 );
 
 insert into user(name, email, phone, password) values
-('Ricardo', 'ricardo@tintapleyades.com', '7771234501', '$2y$10$sZ1.GfjdGLuu24QuSvuaL.Uu9Lgk1XtAXd4PBh0yR78cLKiumxmTW'),
-('Diego', 'diego@tintapleyades.com', '7771234502', '$2y$10$sZ1.GfjdGLuu24QuSvuaL.Uu9Lgk1XtAXd4PBh0yR78cLKiumxmTW'),
-('Oscar', 'oscar@tintapleyades.com', '7771234503', '$2y$10$sZ1.GfjdGLuu24QuSvuaL.Uu9Lgk1XtAXd4PBh0yR78cLKiumxmTW');
+('Orlando', 'orlando@4tintasmajo.com', '7771234501', '$2y$10$sZ1.GfjdGLuu24QuSvuaL.Uu9Lgk1XtAXd4PBh0yR78cLKiumxmTW'),
+('Alexa', 'alexa@4tintasmajo.com', '7771234502', '$2y$10$sZ1.GfjdGLuu24QuSvuaL.Uu9Lgk1XtAXd4PBh0yR78cLKiumxmTW'),
+('Miguel', 'josecito@4tintasmajo.com', '7771234503', '$2y$10$sZ1.GfjdGLuu24QuSvuaL.Uu9Lgk1XtAXd4PBh0yR78cLKiumxmTW');
 
 insert into estilo(name, description) values
 ('Realismo', 'Retratos y escenas con sombreado detallado, en negro y gris o a color'),
