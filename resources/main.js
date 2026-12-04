@@ -1,7 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
   const filtros = [
-    { input: "filter-producto", card: ".producto-card" },
-    { input: "filter-categoria", card: ".categoria-card" },
+    { input: "filter-tatuaje", card: ".tatuaje-card" },
+    { input: "filter-estilo", card: ".estilo-card" },
+    { input: "filter-tatuador", card: ".tatuador-card" },
+    { input: "filter-cliente", card: ".cliente-card" },
+    { input: "filter-cita", card: ".cita-card" },
     { input: "filter-usuario", card: ".usuario-card" }
   ];
 
@@ -15,11 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         cards.forEach((card) => {
           const nombre = (card.getAttribute("data-nombre") || "").toLowerCase();
-          if (nombre.includes(searchTerm)) {
-            card.style.display = "block";
-          } else {
-            card.style.display = "none";
-          }
+          card.style.display = nombre.includes(searchTerm) ? "block" : "none";
         });
       });
     }
@@ -32,5 +31,22 @@ document.addEventListener("DOMContentLoaded", () => {
       const info = e.target.getAttribute("data-info") || "Elemento seleccionado";
       alert(info);
     });
+  });
+
+  document.querySelectorAll(".form-eliminar").forEach((form) => {
+    form.addEventListener("submit", (e) => {
+      if (!confirm("¿Seguro que deseas eliminar este registro?")) {
+        e.preventDefault();
+      }
+    });
+  });
+
+  const ruta = window.location.pathname.replace(/\/$/, "");
+  document.querySelectorAll("#navbarMain .nav-link").forEach((link) => {
+    const destino = link.getAttribute("href") || "";
+    if (destino.includes("#")) return;
+    if (destino.replace(/\/$/, "") === ruta) {
+      link.classList.add("active");
+    }
   });
 });
