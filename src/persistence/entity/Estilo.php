@@ -1,19 +1,15 @@
 <?php
-class Producto
+class Estilo
 {
     private int $id;
     private string $name;
     private string $description;
-    private float $price;
-    private string $category;
 
     public function __construct()
     {
         $this->id = 0;
         $this->name = "";
         $this->description = "";
-        $this->price = 0;
-        $this->category = "";
     }
 
     public function getId(): int
@@ -44,26 +40,6 @@ class Producto
     public function setDescription(string $value): void
     {
         $this->description = $value;
-    }
-
-    public function getPrice(): float
-    {
-        return $this->price;
-    }
-
-    public function setPrice(float $value): void
-    {
-        $this->price = $value;
-    }
-
-    public function getCategory(): string
-    {
-        return $this->category;
-    }
-
-    public function setCategory(string $value): void
-    {
-        $this->category = $value;
     }
 
     public function toString(): string

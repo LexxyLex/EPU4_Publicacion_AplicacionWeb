@@ -1,14 +1,14 @@
 <?php
-class RepositoryCategoria extends Repository
+class RepositoryEstilo extends Repository
 {
     public function __construct()
     {
-        $this->table = "categoria";
+        $this->table = "estilo";
     }
 
-    protected function toObject($row): Categoria
+    protected function toObject($row): Estilo
     {
-        $obj = new Categoria();
+        $obj = new Estilo();
         $obj->setId($row["id"]);
         $obj->setName($row["name"]);
         $obj->setDescription($row["description"]);

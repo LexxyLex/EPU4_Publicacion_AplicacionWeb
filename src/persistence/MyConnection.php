@@ -20,9 +20,9 @@ class MyConnection
 
     private function __construct(
         string $host = "localhost",
-        string $database = "cafeteria",
-        string $user = "diego",
-        string $password = "123",
+        string $database = "tatuajes",
+        string $user = "pleyades_ink",
+        string $password = "Pl3y4d3s#Ink-2026_9xQ",
         int $port = 3306
     ) {
         $this->host = $host;

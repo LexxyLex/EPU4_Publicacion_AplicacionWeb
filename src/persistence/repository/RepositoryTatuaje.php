@@ -1,19 +1,19 @@
 <?php
-class RepositoryProducto extends Repository
+class RepositoryTatuaje extends Repository
 {
     public function __construct()
     {
-        $this->table = "producto";
+        $this->table = "tatuaje";
     }
 
-    protected function toObject($row): Producto
+    protected function toObject($row): Tatuaje
     {
-        $obj = new Producto();
+        $obj = new Tatuaje();
         $obj->setId($row["id"]);
         $obj->setName($row["name"]);
         $obj->setDescription($row["description"]);
         $obj->setPrice((float) $row["price"]);
-        $obj->setCategory($row["category"]);
+        $obj->setEstilo($row["estilo"]);
         return $obj;
     }
 
@@ -24,7 +24,7 @@ class RepositoryProducto extends Repository
             "name" => $object->getName(),
             "description" => $object->getDescription(),
             "price" => $object->getPrice(),
-            "category" => $object->getCategory()
+            "estilo" => $object->getEstilo()
         ];
     }
 }
