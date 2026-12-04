@@ -48,7 +48,7 @@ class ControllerUser extends Controller
 
         try {
             if (!empty($_POST)) {
-                $objUser->setId($_POST["id"]);
+                $objUser->setId(isset($_SESSION["login"]) ? (int) $_POST["id"] : 0);
                 $objUser->setName($_POST["name"]);
                 $objUser->setEmail($_POST["email"]);
                 $objUser->setPhone($_POST["phone"]);
@@ -95,7 +95,7 @@ class ControllerUser extends Controller
         $errors = [];
         try {
             if (!empty($_POST)) {
-                $this->getRepository()->delete((int) $_POST["id"]);
+                $this->remove((int) $_POST["id"]);
             }
         } catch (Exception $ex) {
             $errors[] = $ex->getMessage();
@@ -128,13 +128,17 @@ class ControllerUser extends Controller
                     throw new Exception("Contraseña incorrecta");
                 }
 
-                header("Location: ../");
+                session_regenerate_id(true);
                 $_SESSION["userName"] = $user->getName();
                 $_SESSION["userEmail"] = $user->getEmail();
                 $_SESSION["login"] = 1;
+                SimpleLogger::getInstance()->info("Inicio de sesión correcto", ["usuario" => $email]);
+                header("Location: ../");
+                exit;
             }
         } catch (Exception $ex) {
             $errors[] = $ex->getMessage();
+            SimpleLogger::getInstance()->error("Intento de inicio de sesión fallido", ["usuario" => $email, "motivo" => $ex->getMessage()]);
         }
         require_once(__DIR__ . "/../../view/user/loginUserView.php");
     }

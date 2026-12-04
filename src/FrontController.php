@@ -14,8 +14,9 @@ class FrontController
         $uri = parse_url($_SERVER["REQUEST_URI"] ?? "/", PHP_URL_PATH);
         $route = $uri;
         if ($this->prefix !== "") {
-            $route = str_replace($this->prefix, "", $uri);
+            $route = preg_replace("#^" . preg_quote($this->prefix, "#") . "#", "", $uri);
         }
+        $route = rtrim($route, "/");
         if ($route === "" || $route === false) {
             $route = "/";
         }
@@ -24,16 +25,28 @@ class FrontController
             "/user/main",
             "/user/edit",
             "/user/delete",
-            "/producto/main",
-            "/producto/new",
-            "/producto/edit",
-            "/producto/delete",
-            "/categoria/main",
-            "/categoria/new",
-            "/categoria/edit",
-            "/categoria/delete"
+            "/estilo/main",
+            "/estilo/new",
+            "/estilo/edit",
+            "/estilo/delete",
+            "/tatuaje/main",
+            "/tatuaje/new",
+            "/tatuaje/edit",
+            "/tatuaje/delete",
+            "/tatuador/main",
+            "/tatuador/new",
+            "/tatuador/edit",
+            "/tatuador/delete",
+            "/cliente/main",
+            "/cliente/new",
+            "/cliente/edit",
+            "/cliente/delete",
+            "/cita/main",
+            "/cita/new",
+            "/cita/edit",
+            "/cita/delete"
         ];
-        if (in_array($route, $rutasProtegidas) && empty($_SESSION)) {
+        if (in_array($route, $rutasProtegidas) && !isset($_SESSION["login"])) {
             header("Location: " . $this->prefix . "/user/login");
             return;
         }
@@ -57,29 +70,65 @@ class FrontController
             case "/user/logout":
                 ControllerUser::getInstance()->logout();
                 break;
-            case "/producto/main":
-                ControllerProducto::getInstance()->main();
+            case "/estilo/main":
+                ControllerEstilo::getInstance()->main();
                 break;
-            case "/producto/new":
-                ControllerProducto::getInstance()->new();
+            case "/estilo/new":
+                ControllerEstilo::getInstance()->new();
                 break;
-            case "/producto/edit":
-                ControllerProducto::getInstance()->edit();
+            case "/estilo/edit":
+                ControllerEstilo::getInstance()->edit();
                 break;
-            case "/producto/delete":
-                ControllerProducto::getInstance()->delete();
+            case "/estilo/delete":
+                ControllerEstilo::getInstance()->delete();
                 break;
-            case "/categoria/main":
-                ControllerCategoria::getInstance()->main();
+            case "/tatuaje/main":
+                ControllerTatuaje::getInstance()->main();
                 break;
-            case "/categoria/new":
-                ControllerCategoria::getInstance()->new();
+            case "/tatuaje/new":
+                ControllerTatuaje::getInstance()->new();
                 break;
-            case "/categoria/edit":
-                ControllerCategoria::getInstance()->edit();
+            case "/tatuaje/edit":
+                ControllerTatuaje::getInstance()->edit();
                 break;
-            case "/categoria/delete":
-                ControllerCategoria::getInstance()->delete();
+            case "/tatuaje/delete":
+                ControllerTatuaje::getInstance()->delete();
+                break;
+            case "/tatuador/main":
+                ControllerTatuador::getInstance()->main();
+                break;
+            case "/tatuador/new":
+                ControllerTatuador::getInstance()->new();
+                break;
+            case "/tatuador/edit":
+                ControllerTatuador::getInstance()->edit();
+                break;
+            case "/tatuador/delete":
+                ControllerTatuador::getInstance()->delete();
+                break;
+            case "/cliente/main":
+                ControllerCliente::getInstance()->main();
+                break;
+            case "/cliente/new":
+                ControllerCliente::getInstance()->new();
+                break;
+            case "/cliente/edit":
+                ControllerCliente::getInstance()->edit();
+                break;
+            case "/cliente/delete":
+                ControllerCliente::getInstance()->delete();
+                break;
+            case "/cita/main":
+                ControllerCita::getInstance()->main();
+                break;
+            case "/cita/new":
+                ControllerCita::getInstance()->new();
+                break;
+            case "/cita/edit":
+                ControllerCita::getInstance()->edit();
+                break;
+            case "/cita/delete":
+                ControllerCita::getInstance()->delete();
                 break;
             default:
                 require_once(__DIR__ . "/../view/home.php");

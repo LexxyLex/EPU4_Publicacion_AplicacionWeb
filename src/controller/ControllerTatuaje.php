@@ -1,7 +1,7 @@
 <?php
-class ControllerProducto extends Controller
+class ControllerTatuaje extends Controller
 {
-    private static ?ControllerProducto $instance = null;
+    private static ?ControllerTatuaje $instance = null;
 
     public static function getInstance(): self
     {
@@ -13,7 +13,7 @@ class ControllerProducto extends Controller
 
     public function __construct()
     {
-        $this->repository = new RepositoryProducto();
+        $this->repository = new RepositoryTatuaje();
     }
 
     protected function validate($object): bool
@@ -22,40 +22,40 @@ class ControllerProducto extends Controller
         if ($object->getName() === "") throw new Exception("Se debe proporcionar un nombre");
         if ($object->getDescription() === "") throw new Exception("Se debe proporcionar una descripción");
         if ($object->getPrice() <= 0) throw new Exception("Se debe proporcionar un precio mayor a 0");
-        if ($object->getCategory() === "") throw new Exception("Se debe proporcionar la categoría");
+        if ($object->getEstilo() === "") throw new Exception("Se debe proporcionar el estilo");
         return true;
     }
 
     public function main(): void
     {
-        $listProducto = array();
+        $listTatuaje = array();
         $errors = [];
         try {
-            $listProducto = $this->getRepository()->getAll();
+            $listTatuaje = $this->getRepository()->getAll();
         } catch (Exception $ex) {
             $errors[] = $ex->getMessage();
         }
-        require_once(__DIR__ . "/../../view/producto/MainProductoView.php");
+        require_once(__DIR__ . "/../../view/tatuaje/MainTatuajeView.php");
         return;
     }
 
     public function new(): void
     {
-        $titleDlg = "Agregar información de producto";
-        $objProducto = new Producto();
+        $titleDlg = "Agregar información de tatuaje";
+        $objTatuaje = new Tatuaje();
         $errors = [];
-        $listCategoria = array();
+        $listEstilo = array();
 
         try {
-            $repositoryCategoria = new RepositoryCategoria();
-            $listCategoria = $repositoryCategoria->getAll();
+            $repositoryEstilo = new RepositoryEstilo();
+            $listEstilo = $repositoryEstilo->getAll();
             if (!empty($_POST)) {
-                $objProducto->setId(isset($_POST["id"]) ? (int) $_POST["id"] : 0);
-                $objProducto->setName($_POST["name"]);
-                $objProducto->setDescription($_POST["description"]);
-                $objProducto->setPrice((float) $_POST["price"]);
-                $objProducto->setCategory($_POST["category"]);
-                $this->save($objProducto);
+                $objTatuaje->setId(isset($_POST["id"]) ? (int) $_POST["id"] : 0);
+                $objTatuaje->setName($_POST["name"]);
+                $objTatuaje->setDescription($_POST["description"]);
+                $objTatuaje->setPrice((float) $_POST["price"]);
+                $objTatuaje->setEstilo($_POST["estilo"]);
+                $this->save($objTatuaje);
 
                 if (!headers_sent()) {
                     header("Location: ./main");
@@ -67,26 +67,26 @@ class ControllerProducto extends Controller
         } catch (Exception $ex) {
             $errors[] = $ex->getMessage();
         }
-        require_once(__DIR__ . "/../../view/producto/dataProductoView.php");
+        require_once(__DIR__ . "/../../view/tatuaje/dataTatuajeView.php");
     }
 
     public function edit(): void
     {
-        $titleDlg = "Editar información de producto";
-        $objProducto = new Producto();
+        $titleDlg = "Editar información de tatuaje";
+        $objTatuaje = new Tatuaje();
         $errors = [];
-        $listCategoria = array();
+        $listEstilo = array();
 
         try {
-            $repositoryCategoria = new RepositoryCategoria();
-            $listCategoria = $repositoryCategoria->getAll();
+            $repositoryEstilo = new RepositoryEstilo();
+            $listEstilo = $repositoryEstilo->getAll();
             if (!empty($_POST)) {
-                $objProducto = $this->getRepository()->getById((int) $_POST["id"]);
+                $objTatuaje = $this->getRepository()->getById((int) $_POST["id"]);
             }
         } catch (Exception $ex) {
             $errors[] = $ex->getMessage();
         }
-        require_once(__DIR__ . "/../../view/producto/dataProductoView.php");
+        require_once(__DIR__ . "/../../view/tatuaje/dataTatuajeView.php");
     }
 
     public function delete(): void
@@ -94,7 +94,7 @@ class ControllerProducto extends Controller
         $errors = [];
         try {
             if (!empty($_POST)) {
-                $this->repository->delete((int) $_POST["id"]);
+                $this->remove((int) $_POST["id"]);
             }
         } catch (Exception $ex) {
             $errors[] = $ex->getMessage();

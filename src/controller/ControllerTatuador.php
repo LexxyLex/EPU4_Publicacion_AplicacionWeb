@@ -1,7 +1,7 @@
 <?php
-class ControllerCategoria extends Controller
+class ControllerTatuador extends Controller
 {
-    private static ?ControllerCategoria $instance = null;
+    private static ?ControllerTatuador $instance = null;
 
     public static function getInstance(): self
     {
@@ -13,42 +13,46 @@ class ControllerCategoria extends Controller
 
     public function __construct()
     {
-        $this->repository = new RepositoryCategoria();
+        $this->repository = new RepositoryTatuador();
     }
 
     protected function validate($object): bool
     {
         if ($object->getId() < 0) throw new Exception("el ID del objeto no es valido");
         if ($object->getName() === "") throw new Exception("Se debe proporcionar un nombre");
-        if ($object->getDescription() === "") throw new Exception("Se debe proporcionar una descripción");
+        if ($object->getSpecialty() === "") throw new Exception("Se debe proporcionar la especialidad");
+        if ($object->getPhone() === "") throw new Exception("Se debe proporcionar un teléfono");
+        if ($object->getExperience() < 0) throw new Exception("Los años de experiencia no pueden ser negativos");
         return true;
     }
 
     public function main(): void
     {
-        $listCategoria = array();
+        $listTatuador = array();
         $errors = [];
         try {
-            $listCategoria = $this->getRepository()->getAll();
+            $listTatuador = $this->getRepository()->getAll();
         } catch (Exception $ex) {
             $errors[] = $ex->getMessage();
         }
-        require_once(__DIR__ . "/../../view/categoria/MainCategoriaView.php");
+        require_once(__DIR__ . "/../../view/tatuador/MainTatuadorView.php");
         return;
     }
 
     public function new(): void
     {
-        $titleDlg = "Agregar información de categoría";
-        $objCategoria = new Categoria();
+        $titleDlg = "Agregar información de tatuador";
+        $objTatuador = new Tatuador();
         $errors = [];
 
         try {
             if (!empty($_POST)) {
-                $objCategoria->setId(isset($_POST["id"]) ? (int) $_POST["id"] : 0);
-                $objCategoria->setName($_POST["name"]);
-                $objCategoria->setDescription($_POST["description"]);
-                $this->save($objCategoria);
+                $objTatuador->setId(isset($_POST["id"]) ? (int) $_POST["id"] : 0);
+                $objTatuador->setName($_POST["name"]);
+                $objTatuador->setSpecialty($_POST["specialty"]);
+                $objTatuador->setPhone($_POST["phone"]);
+                $objTatuador->setExperience((int) $_POST["experience"]);
+                $this->save($objTatuador);
 
                 if (!headers_sent()) {
                     header("Location: ./main");
@@ -60,23 +64,23 @@ class ControllerCategoria extends Controller
         } catch (Exception $ex) {
             $errors[] = $ex->getMessage();
         }
-        require_once(__DIR__ . "/../../view/categoria/dataCategoriaView.php");
+        require_once(__DIR__ . "/../../view/tatuador/dataTatuadorView.php");
     }
 
     public function edit(): void
     {
-        $titleDlg = "Editar información de categoría";
-        $objCategoria = new Categoria();
+        $titleDlg = "Editar información de tatuador";
+        $objTatuador = new Tatuador();
         $errors = [];
 
         try {
             if (!empty($_POST)) {
-                $objCategoria = $this->getRepository()->getById((int) $_POST["id"]);
+                $objTatuador = $this->getRepository()->getById((int) $_POST["id"]);
             }
         } catch (Exception $ex) {
             $errors[] = $ex->getMessage();
         }
-        require_once(__DIR__ . "/../../view/categoria/dataCategoriaView.php");
+        require_once(__DIR__ . "/../../view/tatuador/dataTatuadorView.php");
     }
 
     public function delete(): void
@@ -84,7 +88,7 @@ class ControllerCategoria extends Controller
         $errors = [];
         try {
             if (!empty($_POST)) {
-                $this->repository->delete((int) $_POST["id"]);
+                $this->remove((int) $_POST["id"]);
             }
         } catch (Exception $ex) {
             $errors[] = $ex->getMessage();
