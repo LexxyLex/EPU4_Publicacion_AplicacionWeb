@@ -1,5 +1,7 @@
 DirectoryIndex public/index.php
+Options -Indexes
 
 RewriteEngine On
+RewriteRule ^(src|sql|log|view|\.git)(/|$) - [F,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ public/index.php [QSA,L]
